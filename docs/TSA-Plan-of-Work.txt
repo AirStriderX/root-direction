@@ -1,0 +1,61 @@
+TSA 2026-2027
+Plan of Work
+Twelve-day implementation and submission plan
+
+Project Overview
+
+Project: Root Direction, a grades 9-12 interactive AI-literacy portal.
+Team: Arjun - Project Manager and Lead Frontend; Vibu - Gamification; Nikhil - Curriculum; Sid - UI/UX; Karthik - QA and Compliance.
+Technology: HTML5, CSS3, vanilla JavaScript, localStorage, and GitHub Pages.
+
+Day 1 - November 21: Kickoff and Setup
+Set up the repository, team roles, GitHub Pages, and project schedule.
+
+Day 2 - November 22: Core Dashboard and Theme
+Arjun, Sid, Vibu, and Nikhil created the home layout, base CSS, XP system, and Module 1 draft.
+
+Day 3 - November 23: Library Session 2
+The full team assembled Module 1 and performed the first live check.
+
+Day 4 - November 24: Modules 2 and 3
+Arjun, Vibu, Nikhil, and Sid built page skeletons, labs, diagrams, and print styling.
+
+Day 5 - November 25: Library Session 3
+The full team assembled Tools and Ethics and tested badge unlock sequences.
+
+Day 6 - November 26: Prototype Freeze
+The full team integrated the Final Challenge and ran a cross-browser bug bash.
+
+Day 7 - November 27: Karthik Returns
+Karthik completed onboarding and began QA and compliance documentation.
+
+Day 8 - November 28: Polish and Accessibility
+Sid, Karthik, Vibu, and Arjun completed mobile, contrast, persistence, and demo-mode checks.
+
+Day 9 - November 29: Peer Testing
+The full team ran high-school peer sessions and revised unclear interface copy.
+
+Day 10 - November 30: Documentation Lock-In
+Karthik and Nikhil finalized sources, the Work Log, copyright records, and this Plan of Work.
+
+Day 11 - December 1: Code Freeze and Verification
+Arjun and Karthik completed cross-device checks and browser console verification.
+
+Day 12 - December 2: Submission
+The full team submitted the live URL and completed mock interview preparation.
+
+File Ownership
+
+Arjun owns index.html, about.html, README.md, and shared navigation.
+Vibu owns progress.js, interactives.js, and quiz.js.
+Nikhil owns foundations.html, tools.html, and ethics.html.
+Sid owns CSS and SVG assets.
+Karthik owns docs, cross-browser QA, and TSA paperwork.
+
+Final Quality Gates
+
+[ ] Six pages load without 404 errors.
+[ ] XP, badges, certificate, and Judge Demo Mode work after reload.
+[ ] Desktop and 375px mobile layouts pass review.
+[ ] Links, images, audio behavior, and browser console are verified.
+[ ] Work Log, Copyright Checklist, Resources, and this Plan of Work are complete.

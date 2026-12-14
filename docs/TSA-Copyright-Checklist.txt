@@ -1,0 +1,65 @@
+TSA 2026-2027
+Student Copyright Checklist
+Root Direction | Arjun Manickam, Vibu, Nikhil, Sid, and Karthik
+
+Project Copyright Statement
+
+All custom code, interface text, illustrations, badges, practice questions, and interactive examples in Root Direction were created by the team for this project. No copyrighted photographs, audio, video, or third-party code are used.
+
+Newsreader and IBM Plex Mono are loaded through Google Fonts under the SIL Open Font License 1.1.
+
+Material-by-Material Record
+
+Original HTML, CSS, and JavaScript
+Source or creator: Root Direction team.
+Permission: Created for this project.
+Use: Used throughout all six site pages.
+
+Foundations badge SVG
+Source or creator: Team original vector art.
+Permission: Created for this project.
+Use: assets/badge-foundations.svg.
+
+Tools badge SVG
+Source or creator: Team original vector art.
+Permission: Created for this project.
+Use: assets/badge-tools.svg.
+
+Ethics badge SVG
+Source or creator: Team original vector art.
+Permission: Created for this project.
+Use: assets/badge-ethics.svg.
+
+Fake social post illustration
+Source or creator: Team original SVG illustration.
+Permission: Created for this project.
+Use: Ethics synthetic-media lab.
+
+Voicemail script
+Source or creator: Team-written demonstration script.
+Permission: Created for this project.
+Use: Read aloud by the browser Web Speech API on the Ethics page.
+
+Practice text and claim pairs
+Source or creator: Team-authored examples.
+Permission: Created for this project.
+Use: Foundations, Tools, and Ethics labs.
+
+Newsreader typeface
+Source: Production Type through Google Fonts.
+License: SIL Open Font License 1.1.
+
+IBM Plex Mono typeface
+Source: IBM through Google Fonts.
+License: SIL Open Font License 1.1.
+
+Educational facts and citations
+Sources: Published works listed on the About page.
+Permission: Used for educational attribution and linked in the bibliography.
+
+Team Certification
+
+[ ] Every external source is listed in the Resources and AI Reflection document or About page.
+[ ] No outside image, clip, article, or code block is reproduced without attribution.
+[ ] Every AI-generated or team-generated example is labeled or clearly identified.
+[ ] The team reviewed all links and original assets before submission.

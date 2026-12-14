@@ -1,0 +1,41 @@
+TSA 2026-2027
+TSA Work Log
+Chronological team record for the Root Direction project
+
+Chronological Work Record
+
+November 21, 2026. Arjun held the kickoff and completed repository setup, roles, and the GitHub Pages workflow. Vibu planned the gamification architecture. Nikhil outlined curriculum scope and sources. Sid defined the visual direction and asset plan. Estimated team participation: one hour per member.
+
+November 22, 2026. Arjun built shared navigation and home dashboard structure. Vibu created localStorage progress and badge-state logic. Nikhil drafted the Foundations lesson and claim comparisons. Sid established the color palette, base CSS, and badge concepts.
+
+November 23, 2026. Arjun and Vibu integrated the dashboard and tested live progress. Nikhil and Sid assembled Foundations content and visual styling. The first module was made playable during the library session.
+
+November 24, 2026. Arjun created the Tools, Ethics, and Challenge page skeletons. Vibu coded prompt, citation, and artifact widgets. Nikhil wrote Tools and Ethics lesson copy and logged sources. Sid created diagrams and printable certificate styling.
+
+November 25, 2026. All active members assembled Modules 2 and 3, integrated text and assets, and tested earning each badge in sequence.
+
+November 26, 2026. The team integrated the Final Challenge, ran a prototype bug bash, and prepared Karthik's onboarding checklist.
+
+November 27, 2026. Karthik cloned the repository and ran the first cross-device QA pass.
+
+November 28, 2026. Sid and Karthik reviewed mobile layout, contrast, touch targets, and alt text. Arjun and Vibu tested progress persistence, demo mode, and animations.
+
+November 29, 2026. The full team conducted peer testing with high-school students and updated UI copy based on observed hesitation.
+
+November 30, 2026. Karthik and Nikhil finalized copyright review, the bibliography, Work Log, and Plan of Work.
+
+December 1, 2026. Arjun and Karthik tested incognito, cross-device layouts, links, media, and browser console output before code freeze.
+
+December 2, 2026. The full team completed submission review and semifinalist interview preparation.
+
+Repository Evidence
+
+Primary GitHub evidence is recorded in the repository history. The main visible contribution history included AirStriderX and Replitgod; AirStriderX led the primary site implementation and Replitgod contributed uploaded project files.
+
+Team Confirmation
+
+[ ] Arjun - project management and front-end architecture
+[ ] Vibu - interactive systems and gamification
+[ ] Nikhil - curriculum, examples, sources, and AI content
+[ ] Sid - UI/UX, CSS, SVG assets, and accessibility
+[ ] Karthik - QA, documentation, and compliance
