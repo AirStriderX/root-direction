@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Foundations | Root Direction</title>
+  <meta name="description" content="Module 1: how large language models predict tokens, why they hallucinate, and a Real or Robot? claim-checking game." />
+  <link rel="stylesheet" href="css/base.css?v=5" />
+  <link rel="stylesheet" href="css/foundations.css?v=5" />
+  <script src="js/progress.js" defer></script>
+  <script src="js/interactives.js" defer></script>
+</head>
+<body data-page="foundations">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page">
+    <header class="floating-nav">
+      <a href="index.html" class="brand" aria-label="Root Direction home">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span class="brand-text">Root Direction</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="foundations.html" class="active" aria-current="page">Foundations</a>
+        <a href="tools.html">Tools</a>
+        <a href="ethics.html">Ethics</a>
+        <a href="challenge.html">Challenge</a>
+      </nav>
+
+      <div class="xp-badge" id="nav-xp">0 / 400 XP</div>
+    </header>
+
+    <aside class="judge-banner" id="judge-banner" aria-label="Judge tour" hidden></aside>
+
+    <main id="main">
+      <section class="container hero hero-module">
+        <span class="eyebrow">Module 1 of 3 • +100 XP</span>
+        <h1>AI Foundations</h1>
+        <p class="hero-desc">
+          When a chatbot answers your question, it usually isn't looking anything up. It's just predicting the next word, then the next one, at lightning speed. Once you see how that works, it makes sense why chatbots sometimes make things up and sound completely sure about it.
+        </p>
+        <div class="hero-buttons">
+          <a href="#how-title" class="btn-primary">Start the lesson</a>
+          <a href="#claims-title" class="btn-secondary">Skip to Real or Robot?</a>
+        </div>
+      </section>
+
+      <section class="container section-block" aria-labelledby="how-title">
+        <div class="section-heading">
+          <h2 id="how-title">How a chatbot writes</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose">
+            <p>
+              ChatGPT, Claude, Gemini, and Copilot all run on large language models, or LLMs. An LLM trains on a huge pile of text—websites, books, and code—to learn which words tend to follow others.
+            </p>
+            <p>
+              When you ask a question, it doesn't pull up a stored answer. Instead, it reads the conversation so far, scores every possible next chunk of text, picks one, tacks it onto the end, and repeats. A single paragraph is really hundreds of tiny guesses stacked in a row.
+            </p>
+
+            <h3>Tokens are the building blocks</h3>
+            <p>
+              Those chunks are called tokens. A token can be a whole word, part of a word, a word plus the space before it, or even a punctuation mark. Everyday words usually count as one token, while longer or rarer words get split apart. As a rough rule of thumb, one token equals about four characters in English—so 100 tokens works out to around 75 words.
+            </p>
+            <figure>
+              <div class="token-strip">
+                <span class="token">Un</span><span class="token">believ</span><span class="token">ably</span><span class="token">,</span><span class="token"> my</span><span class="token"> essay</span><span class="token"> is</span><span class="token"> due</span><span class="token"> tomorrow</span><span class="token">.</span>
+              </div>
+              <figcaption>One way a tokenizer might break this sentence into 10 tokens. Every model splits text a bit differently.</figcaption>
+            </figure>
+
+            <h3>Temperature: playing it safe or taking risks</h3>
+            <p>
+              Most AI tools include a setting called temperature. At a low temperature, the model almost always picks the highest-scoring token, keeping answers predictable. Crank it up, and lower-scoring tokens get a fair shot—making the writing more creative, though way more likely to wander off track. Try the slider yourself right below.
+            </p>
+          </div>
+
+          <aside class="side-note" aria-labelledby="tldr-title">
+            <span class="note-label" id="tldr-title">TL;DR</span>
+            <ul>
+              <li>An LLM writes by guessing one token at a time.</li>
+              <li>It relies purely on patterns from its training data—nothing in that loop checks facts.</li>
+              <li>Temperature controls how often it gambles on a less obvious token.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JavaScript fills in the starter buttons and probability bars. -->
+      <section class="container section-block" aria-labelledby="visualizer-title">
+        <div class="section-heading">
+          <h2 id="visualizer-title">Try it: the next-word visualizer</h2>
+        </div>
+        <p class="section-intro">
+          Pick a sentence starter below. Each bar shows the odds of that word coming next. We made up these percentages for the demo, though they behave just like a real model's—except a real LLM weighs tens of thousands of tokens at every step instead of five or six.
+        </p>
+
+        <div class="lab" id="token-visualizer">
+          <div class="lab-head">
+            <span>Next-word visualizer</span>
+            <span>Demo numbers</span>
+          </div>
+          <div class="lab-body">
+            <div>
+              <span class="field-label" id="tv-prompts-label">Sentence starter</span>
+              <div class="seg" id="tv-prompts" role="group" aria-labelledby="tv-prompts-label"></div>
+            </div>
+
+            <p class="tv-sentence" id="tv-sentence"></p>
+
+            <div>
+              <label class="field-label" for="tv-temp">Temperature <output class="temp-value" id="tv-temp-out" for="tv-temp">1.0</output></label>
+              <input class="range" type="range" id="tv-temp" min="0.2" max="2" step="0.1" value="1" aria-describedby="tv-temp-help" />
+              <p class="field-help" id="tv-temp-help">Slide left and the top word dominates. Slide right and the long shots start winning.</p>
+            </div>
+
+            <ul class="prob-list" id="tv-bars" aria-label="Chance of each next word"></ul>
+
+            <div class="lab-actions">
+              <button type="button" class="btn-primary" id="tv-generate">Pick the next word</button>
+              <button type="button" class="btn-secondary" id="tv-run20">Run it 20 times</button>
+              <button type="button" class="btn-text" id="tv-clear">Clear tally</button>
+            </div>
+            <p class="status-line" id="tv-summary" aria-live="polite"></p>
+            <p class="lab-note" id="tv-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block" aria-labelledby="hallucinations-title">
+        <div class="section-heading">
+          <h2 id="hallucinations-title">Why chatbots make things up</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose">
+            <p>
+              When a chatbot states something false as if it's a fact, that's called a hallucination. Because the model has no concept of truth, it isn't actually lying—it's just doing what it always does: stringing together words that sound plausible. Usually, plausible and true overlap. When they don't, the chatbot still sounds just as confident.
+            </p>
+            <p>
+              In 2023, two New York lawyers submitted a court brief citing six fake cases invented by ChatGPT. The judge in <i>Mata v. Avianca</i> fined the lawyers and their firm $5,000.
+            </p>
+
+            <h3>Where hallucinations come from</h3>
+            <ul>
+              <li>The topic barely showed up in the training data—like a small local event or a brand-new study—so the model has to fill in the blanks.</li>
+              <li>Training stopped at a cutoff date. The model won't know about anything newer unless it's wired up to live search, and even then it can mix things up.</li>
+              <li>It's trained to be helpful, so it tends to give you an answer rather than just saying "I don't know."</li>
+              <li>It glues a real fact onto the wrong name, date, or number because each piece sounds fine on its own. One of the claims in the game below does this exact thing.</li>
+            </ul>
+
+            <h3>How to catch one</h3>
+            <p>
+              Get skeptical whenever you spot an exact statistic with no source, a quote you can't find anywhere else, or a citation that looks a little too neat. To verify it, search the exact title or quote, look for a second non-AI source, and if the chatbot drops a link or citation, go read it yourself.
+            </p>
+          </div>
+
+          <aside class="side-note" aria-labelledby="blind-title">
+            <span class="note-label" id="blind-title">Blind spots</span>
+            <p>
+              Most of the text these models train on is in English and pulled from the public web. They know plenty about topics the internet talks about nonstop, and far less about a small town, a less common language, or a niche hobby. Whenever your question touches one of those, double-check the answer twice as hard.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <!-- JavaScript runs the four-round game and awards the badge. -->
+      <section class="container section-block" aria-labelledby="claims-title">
+        <div class="section-heading">
+          <h2 id="claims-title">Real or Robot? Claim Checker</h2>
+        </div>
+        <p class="section-intro">
+          Four claims, one at a time. Pick Real if it's accurate and sounds like something a person would write. Pick Robot if it has an AI giveaway—like a made-up fact or stiff chatbot filler. After each pick, we'll highlight the clues. Get 3 of 4 right to unlock the Neural Navigator badge.
+        </p>
+
+        <div class="lab" id="claim-checker">
+          <div class="lab-head">
+            <span id="cc-round">Round 1 of 4</span>
+            <span id="cc-score">Score: 0</span>
+          </div>
+          <div class="lab-body" id="cc-play">
+            <ol class="round-meter" id="cc-meter" aria-hidden="true">
+              <li></li><li></li><li></li><li></li>
+            </ol>
+            <blockquote class="claim-card" id="cc-claim"></blockquote>
+            <div class="choice-row" role="group" aria-label="Your verdict">
+              <button type="button" class="choice-btn" data-answer="real">Real</button>
+              <button type="button" class="choice-btn" data-answer="robot">Robot</button>
+            </div>
+            <div class="feedback" id="cc-feedback" tabindex="-1" hidden></div>
+            <div class="lab-actions" id="cc-next-wrap" hidden>
+              <button type="button" class="btn-primary" id="cc-next">Next claim</button>
+            </div>
+          </div>
+          <div class="lab-body" id="cc-result" tabindex="-1" hidden></div>
+        </div>
+      </section>
+
+      <!-- Progress tracking switches the badge message when it is earned. -->
+      <section class="container section-block" aria-labelledby="badge-title">
+        <div class="section-heading">
+          <h2 id="badge-title">Your Module 1 badge</h2>
+        </div>
+        <div class="module-finish" data-badge-flag="foundations">
+          <div class="badge-card" data-badge-slot="foundations">
+            <div class="badge-circle">
+              <span class="badge-number" aria-hidden="true">01</span>
+              <img class="badge-art" src="assets/badge-foundations.svg" alt="" width="52" height="52" />
+            </div>
+            <h3>Neural Navigator</h3>
+            <p>Worth 100 XP.</p>
+            <span class="badge-status">Locked</span>
+          </div>
+          <div class="finish-copy">
+            <p class="when-locked">Get at least 3 of 4 right in Real or Robot? to unlock this badge.</p>
+            <p class="when-earned">Badge earned! Now you know how chatbots write and why they slip up. Next, you'll see how to get genuinely useful answers out of them for school.</p>
+            <a class="btn-primary" href="tools.html">Next: Practical AI Tools</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>Root Direction • 2026–2027 TSA Webmaster entry (grades 9–12)</p>
+      <div class="footer-links">
+        <a href="about.html">About &amp; TSA docs</a>
+        <a href="challenge.html">Certificate</a>
+      </div>
+      <div class="footer-controls">
+        <label class="demo-switch" for="judge-mode-toggle">
+          <input type="checkbox" id="judge-mode-toggle" role="switch" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Judge Demo Mode</span>
+          <span class="switch-state" aria-hidden="true">Off</span>
+        </label>
+        <button type="button" class="btn-text" id="reset-progress">Reset progress</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
