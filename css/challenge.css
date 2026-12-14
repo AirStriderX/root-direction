@@ -1,0 +1,470 @@
+/* Final Challenge page styles */
+
+/* Final Challenge and certificate
+   ========================================================================== */
+
+.lock-panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 var(--sunken);
+}
+
+.lock-panel h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.lock-panel > p {
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+.quiz-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.quiz-meta span {
+  padding: 0.45rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+
+.quiz-meta span:first-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.quiz-topic {
+  color: var(--green);
+}
+
+.quiz-bar {
+  height: 14px;
+  overflow: hidden;
+  background: var(--sunken);
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.quiz-bar span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--green) 0 8px, var(--green-2) 8px 16px);
+  transition: width 0.35s var(--ease-out);
+}
+
+.quiz-question {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--sunken);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.quiz-question:focus {
+  outline: none;
+}
+
+.quiz-question legend {
+  max-width: 42ch;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.quiz-answer {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-height: 10rem;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(21, 27, 23, 0.18);
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: box-shadow 0.16s ease, transform 0.16s var(--ease-out);
+}
+
+.quiz-answer:nth-child(1) {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.quiz-answer:nth-child(2) {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.quiz-answer:nth-child(3) {
+  background: var(--pen);
+  color: var(--paper);
+}
+
+.quiz-answer:hover {
+  box-shadow: 6px 6px 0 rgba(21, 27, 23, 0.24);
+  transform: translateY(-3px);
+}
+
+.quiz-answer:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.quiz-answer.is-selected {
+  border-width: 4px;
+  box-shadow: 0 0 0 3px var(--paper) inset, 6px 6px 0 var(--ink);
+  transform: translateY(-3px);
+}
+
+.quiz-answer input {
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background: rgba(251, 249, 244, 0.9);
+  cursor: pointer;
+}
+
+.quiz-answer input::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.75rem;
+  border: solid var(--surface);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.12s var(--ease-out);
+}
+
+.quiz-answer input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.quiz-answer input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.quiz-answer input:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.quiz-feedback {
+  min-height: 1.75rem;
+  margin: 0.25rem 0;
+  color: var(--pen);
+}
+
+#challenge-quiz .lab-head {
+  padding: 1rem 1.5rem;
+  background: var(--highlight);
+}
+
+#challenge-quiz .lab-body {
+  gap: 2.25rem;
+  min-height: 38rem;
+  align-content: start;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  background:
+    linear-gradient(rgba(21, 27, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 27, 23, 0.035) 1px, transparent 1px),
+    var(--surface);
+  background-size: 24px 24px;
+}
+
+#challenge-quiz-form {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+}
+
+#challenge-quiz-form > .btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#challenge-quiz-form > .btn-primary:not(:disabled) {
+  justify-self: end;
+  min-width: 12rem;
+  min-height: 3.25rem;
+  box-shadow: 5px 5px 0 var(--sage);
+}
+
+.quiz-result {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 28rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--sunken);
+  text-align: center;
+}
+
+.quiz-result h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+@media (max-width: 600px) {
+  #challenge-quiz .lab-body {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+
+  .quiz-question {
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .quiz-answers {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-answer {
+    min-height: 5rem;
+    padding: 1rem;
+  }
+
+  #challenge-quiz-form > .btn-primary:not(:disabled) {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .quiz-result {
+    min-height: 20rem;
+  }
+}
+
+.review-list {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+}
+
+.review-list li {
+  padding: 0.85rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 5px solid var(--pen);
+}
+
+.review-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.review-list p {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.cert-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cert-tools .field {
+  flex: 1 1 18rem;
+  max-width: 30rem;
+}
+
+.certificate {
+  position: relative;
+  padding: clamp(2.25rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4.5rem);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 10px var(--surface),
+    inset 0 0 0 13px var(--green),
+    inset 0 0 0 16px var(--surface),
+    inset 0 0 0 17px var(--green),
+    8px 8px 0 var(--sunken);
+  text-align: center;
+}
+
+.cert-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.cert-title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.cert-presented {
+  margin-top: 1.75rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.cert-name {
+  display: inline-block;
+  min-width: min(100%, 22rem);
+  margin-top: 0.5rem;
+  padding: 0 1rem 0.3rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cert-name.is-placeholder {
+  color: var(--ink-3);
+}
+
+.cert-body {
+  max-width: 50ch;
+  margin: 1.25rem auto 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.cert-badges {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.cert-badges img {
+  width: 64px;
+  height: 64px;
+}
+
+.cert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 3rem;
+  margin-top: 1.75rem;
+}
+
+.cert-meta div {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 11rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.cert-meta-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cert-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cert-disclaimer {
+  max-width: 62ch;
+  margin: 2rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.cert-demo-stamp {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--pen);
+  color: var(--pen);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+}
+
+/* Print: certificate only on the challenge page; no engine chrome anywhere */
+@media print {
+  body[data-page="challenge"] .floating-nav {
+    display: none !important;
+  }
+
+  body[data-page="challenge"] .site-footer {
+    display: none !important;
+  }
+
+  body[data-page="challenge"] main > :not(#certificate-section) {
+    display: none !important;
+  }
+
+  body[data-page="challenge"] #certificate-section > :not(.certificate) {
+    display: none !important;
+  }
+
+  body[data-page="challenge"] .certificate {
+    margin-top: 10mm;
+    box-shadow:
+    inset 0 0 0 10px #fff,
+    inset 0 0 0 13px var(--green),
+    inset 0 0 0 16px #fff,
+    inset 0 0 0 17px var(--green);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: avoid;
+  }
+
+  .cert-demo-stamp {
+    display: none;
+  }
+}

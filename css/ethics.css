@@ -1,0 +1,533 @@
+/* Ethical AI & Media page styles */
+
+/* Do / don't columns */
+.rule-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.rule-col {
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-top-width: 6px;
+  border-radius: 4px;
+}
+
+.rule-ok {
+  border-top-color: var(--green);
+}
+
+.rule-no {
+  border-top-color: var(--pen);
+}
+
+.rule-col h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.25rem;
+}
+
+.rule-col ul {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-col li {
+  position: relative;
+  margin: 0;
+  padding-left: 1.6rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.rule-col li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.rule-ok li::before {
+  content: "\2713" / "";
+  color: var(--green);
+}
+
+.rule-no li::before {
+  content: "\2717" / "";
+  color: var(--pen);
+}
+
+.disclosure-example {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border-left: 3px solid var(--green);
+  font-style: italic;
+}
+
+.spotter-tips {
+  margin-top: 2.5rem;
+}
+
+/* Deepfake spotter
+   ========================================================================== */
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.specimen-grid + .specimen-grid {
+  margin-top: 3rem;
+}
+
+.specimen-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.post-frame,
+.voicemail {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.post-head,
+.vm-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.post-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.post-handle {
+  font-weight: 600;
+}
+
+.post-time {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.post-caption {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--ink);
+  font-size: 1.02rem;
+}
+
+.specimen {
+  position: relative;
+}
+
+.specimen svg {
+  width: 100%;
+}
+
+/* Inspection marker: reuses the brand's "verify" reticle */
+.hotspot,
+.spot-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: calc(var(--tap) / -2) 0 0 calc(var(--tap) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.spot-marker {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  background: rgba(251, 249, 244, 0.92);
+  box-shadow: 0 0 0 2px rgba(251, 249, 244, 0.9);
+  cursor: pointer;
+}
+
+.spot-marker:hover,
+.spot-marker.is-found {
+  background: var(--pen);
+  color: var(--paper);
+  border-color: var(--pen);
+}
+
+.hotspot::before,
+.hotspot::after {
+  grid-area: 1 / 1;
+}
+
+.hotspot::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--ink) 0 2px, transparent 2.5px),
+    linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+    rgba(251, 249, 244, 0.6);
+  box-shadow: 0 0 0 2px rgba(251, 249, 244, 0.9);
+  transition: transform 0.18s var(--ease-out);
+}
+
+.hotspot:hover::before {
+  transform: scale(1.15);
+}
+
+.hotspot.is-clue::before {
+  border-color: var(--pen);
+  background: var(--pen);
+}
+
+.hotspot.is-clue::after {
+  content: "!";
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hotspot.is-normal::before {
+  border-style: dashed;
+  border-color: var(--ink-3);
+  background: rgba(251, 249, 244, 0.92);
+}
+
+.hotspot.is-normal::after {
+  content: "\2713";
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.spot-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.spot-count {
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.spot-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.spot-empty {
+  padding: 1rem;
+  border: 1px dashed var(--ink-3);
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+
+.spot-item {
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 5px solid var(--pen);
+}
+
+.spot-item.is-normal {
+  border-left-color: var(--ink-3);
+}
+
+.spot-item h4 {
+  margin-bottom: 0.2rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.spot-item p {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.spot-kind {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pen);
+}
+
+.spot-item.is-normal .spot-kind {
+  color: var(--ink-3);
+}
+
+.vm-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 50% / 2px 10px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 30% 50% / 2px 6px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 70% 50% / 2px 6px no-repeat,
+    var(--marker-tint);
+}
+
+.wave-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem 1.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.wave-btn svg {
+  width: 100%;
+  height: 56px;
+}
+
+.wave-btn:hover {
+  background: var(--sunken);
+}
+
+.wave-btn.is-clue {
+  background: var(--pen-tint);
+}
+
+.wave-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.transcript {
+  padding: 1.1rem 1.2rem;
+  font-size: 1.15rem;
+  line-height: 2.1;
+}
+
+/* Inline targets inside a sentence (WCAG 2.5.8 inline exception) */
+.phrase {
+  display: inline;
+  padding: 0.15rem 0.2rem;
+  border: 0;
+  border-bottom: 2px dotted var(--ink-3);
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+}
+
+.phrase:hover {
+  background: var(--sunken);
+}
+
+.phrase.is-clue {
+  background: var(--pen-tint);
+  border-bottom: 2px solid var(--pen);
+}
+
+.phrase.is-normal {
+  background: var(--sunken);
+  border-bottom: 2px solid var(--ink-3);
+}
+
+.vm-actions {
+  padding: 0 1.2rem 1.1rem;
+}
+
+.transcript-clue {
+  display: inline;
+  padding: 0.12rem 0.18rem;
+  border: 0;
+  border-bottom: 2px dotted var(--ink-3);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.transcript-clue:hover,
+.transcript-clue.is-found {
+  background: var(--pen-tint);
+  border-bottom: 2px solid var(--pen);
+}
+
+/* Honor-code cases */
+.scenario-list {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.scenario {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.scenario.is-done {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.scenario-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.scenario h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.scenario-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.scenario-option {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.scenario-option:hover,
+.scenario-option.is-selected {
+  background: var(--sunken);
+  border-width: 2px;
+}
+
+.scenario-text {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+
+.step-checklist {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+  list-style: none;
+}
+
+.step-checklist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--paper);
+  border: 1px dashed var(--ink-3);
+}
+
+.step-checklist li.is-done {
+  border: 1px solid var(--green);
+  background: var(--green-tint);
+}
+
+.step-state {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.is-done .step-state {
+  color: var(--green);
+}
+
+.rule-col,
+.post-frame,
+.voicemail,
+.scenario {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--sunken);
+}
+
+.rule-col {
+  border-top-width: 8px;
+}
+
+.scenario {
+  gap: 1.35rem;
+}
+
+.scenario-option {
+  border-width: 2px;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--sunken);
+  transition:
+    transform 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out),
+    background-color 0.16s ease;
+}
+
+.scenario-option:hover,
+.scenario-option.is-selected {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--sage);
+}
+
+.scenario-option.is-selected {
+  background: var(--highlight);
+  border-color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .scenario-option:hover,
+  .scenario-option.is-selected {
+    transform: none;
+  }
+}

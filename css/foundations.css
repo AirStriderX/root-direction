@@ -1,0 +1,221 @@
+/* AI Foundations page styles */
+
+/* Token strip: how a sentence gets chopped up */
+.token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--ink-3);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.token {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(21, 27, 23, 0.25);
+  border-radius: 2px;
+  background: var(--green-tint);
+  white-space: pre;
+}
+
+.token:nth-child(even) {
+  background: var(--marker-tint);
+}
+
+/* Next-word visualizer
+   ========================================================================== */
+
+.tv-sentence {
+  padding-left: 1rem;
+  border-left: 2px solid var(--green);
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.tv-blank {
+  display: inline-block;
+  min-width: 4ch;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink-3);
+}
+
+.tv-pick {
+  padding: 0 0.15em;
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.range {
+  width: 100%;
+  max-width: 26rem;
+  height: var(--tap);
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.temp-value {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.prob-list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.prob-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 8.5rem) minmax(0, 1fr) 3.25rem 4.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.prob-token {
+  justify-self: start;
+  padding: 0.05rem 0.3rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.prob-row.is-picked .prob-token {
+  background: var(--highlight);
+}
+
+.prob-track {
+  position: relative;
+  height: 1.1rem;
+  overflow: hidden;
+  background: var(--sunken);
+  border: 1px solid var(--ink);
+}
+
+.prob-fill {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, var(--green) 0 6px, var(--green-2) 6px 12px);
+  min-width: 2px;
+}
+
+.prob-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.prob-tally {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Real or Robot? and other choice games
+   ========================================================================== */
+
+.round-meter {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.round-meter li {
+  flex: 1;
+  height: 8px;
+  background: var(--sunken);
+  border: 1px solid var(--ink);
+}
+
+.round-meter li.is-current {
+  background: var(--highlight);
+}
+
+.round-meter li.is-right {
+  background: var(--green);
+}
+
+.round-meter li.is-wrong {
+  background: var(--pen);
+}
+
+.claim-card {
+  margin: 0;
+  padding: 1.35rem 1.4rem;
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.claim-card:focus {
+  outline: none;
+}
+
+.claim-card .clue-mark {
+  background: none;
+  color: inherit;
+}
+
+.claim-card.is-revealed .clue-mark {
+  padding: 0 0.1em;
+  background: linear-gradient(transparent 55%, var(--pen-tint) 55%);
+  border-bottom: 2px solid var(--pen);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.claim-card.is-revealed.is-real .clue-mark {
+  background: linear-gradient(transparent 55%, var(--green-tint) 55%);
+  border-bottom-color: var(--green);
+}
+
+.claim-card.is-revealed .clue-mark::after {
+  content: attr(data-n);
+  margin-left: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: super;
+  color: var(--pen);
+}
+
+.claim-card.is-revealed.is-real .clue-mark::after {
+  color: var(--green);
+}
+
+.token-strip {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--sunken);
+}
+
+.token {
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(21, 27, 23, 0.12);
+}
+
+.claim-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--green);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--sunken);
+}
+
+.claim-card.is-revealed:not(.is-real) {
+  border-left-color: var(--pen);
+}
+
+.round-meter li {
+  height: 10px;
+  border-width: 2px;
+}
